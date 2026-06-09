@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografia Mòdul 3 — SharePoint</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Archivo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --magenta:#E6007E;
+  --magenta-deep:#C1006B;
+  --red:#E2231A;
+  --red-deep:#B81710;
+  --ink:#1A1014;
+  --ink-soft:#4A3540;
+  --paper:#FFFFFF;
+  --cream:#FFF5FA;
+  --line:#F3CFE2;
+  --grad:linear-gradient(135deg,var(--red) 0%,var(--magenta) 100%);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Sora',sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(230,0,126,.07), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(226,35,26,.07), transparent 40%),
+    #FBFBFC;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding:46px 20px;
+}
+
+.sheet{
+  max-width:1080px;
+  margin:0 auto;
+  background:var(--paper);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 40px 90px -40px rgba(193,0,107,.45), 0 0 0 1px rgba(0,0,0,.04);
+}
+
+/* HEADER */
+.head{
+  position:relative;
+  background:var(--grad);
+  padding:54px 56px 60px;
+  color:#fff;
+  overflow:hidden;
+}
+.head::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px);
+  opacity:.6;
+}
+.head .badge{
+  position:relative;
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.4);
+  padding:8px 18px;border-radius:50px;
+  font-family:'Archivo';font-weight:700;font-size:12.5px;
+  letter-spacing:2.5px;text-transform:uppercase;
+  backdrop-filter:blur(4px);
+}
+.head .badge .play{
+  width:0;height:0;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;
+  border-left:9px solid #fff;
+}
+.head h1{
+  position:relative;
+  font-family:'Archivo';font-weight:900;
+  font-size:62px;line-height:1;margin-top:22px;
+  letter-spacing:-1.5px;
+}
+.head h1 .sub{display:block;font-size:30px;font-weight:700;opacity:.92;margin-top:10px;letter-spacing:-.5px;line-height:1.15;}
+.head p.lede{
+  position:relative;
+  max-width:640px;margin-top:22px;
+  font-size:16px;line-height:1.55;font-weight:300;opacity:.95;
+}
+.head .brand{
+  position:absolute;top:54px;right:56px;
+  text-align:right;font-family:'Archivo';
+  line-height:1;
+}
+.head .brand .m1{font-weight:400;font-size:20px;opacity:.95;}
+.head .brand .m2{font-weight:900;font-size:21px;letter-spacing:2px;}
+
+/* BODY */
+.body{padding:50px 56px 56px;}
+
+.section-tag{
+  display:flex;align-items:center;gap:14px;
+  margin:0 0 26px;
+}
+.section-tag .num{
+  font-family:'Archivo';font-weight:900;font-size:15px;
+  color:#fff;background:var(--grad);
+  min-width:38px;height:38px;padding:0 8px;border-radius:9px;
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 8px 18px -8px rgba(230,0,126,.7);
+  letter-spacing:.5px;
+}
+.section-tag h2{
+  font-family:'Archivo';font-weight:800;font-size:23px;
+  color:var(--ink);letter-spacing:-.4px;line-height:1.2;
+}
+.section-tag .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent);border-radius:2px;}
+
+.block{margin-bottom:50px;}
+
+/* PILLS */
+.intro-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.pill{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:16px;padding:18px 20px;
+}
+.pill .dot{
+  width:11px;height:11px;border-radius:50%;flex:none;margin-top:6px;
+  background:var(--grad);
+}
+.pill p{font-size:14.5px;line-height:1.55;color:var(--ink-soft);}
+.pill p b{color:var(--ink);font-weight:600;}
+
+/* CATEGORY LABEL */
+.cat-label{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin:24px 0 14px;
+}
+.cat-label:first-child{margin-top:0;}
+.cat-label .pin{
+  width:8px;height:24px;border-radius:3px;background:var(--grad);flex:none;
+}
+.cat-label h4{
+  font-family:'Archivo';font-weight:800;font-size:14px;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);
+}
+.cat-label .sub{font-family:'Sora';font-weight:400;font-size:13px;color:var(--ink-soft);font-style:italic;}
+
+/* TECH GRID (STEPS) */
+.tech-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;}
+.tech-grid.three-col{grid-template-columns:repeat(3,1fr);}
+.tech{
+  display:flex;gap:15px;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);
+  border-left:4px solid var(--magenta);
+  border-radius:12px;padding:16px 18px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.tech:nth-child(even){border-left-color:var(--red);}
+.tech-grid.three-col .tech:nth-child(3n+2){border-left-color:var(--red);}
+.tech-grid.three-col .tech:nth-child(3n+3){border-left-color:var(--magenta-deep);}
+.tech:hover{transform:translateX(3px);box-shadow:0 12px 24px -16px rgba(230,0,126,.6);}
+.tech .n{
+  font-family:'Archivo';font-weight:900;font-size:18px;
+  color:var(--magenta);flex:none;min-width:28px;line-height:1.1;
+}
+.tech:nth-child(even) .n{color:var(--red);}
+.tech-grid.three-col .tech:nth-child(3n+2) .n{color:var(--red);}
+.tech-grid.three-col .tech:nth-child(3n+3) .n{color:var(--magenta-deep);}
+.tech .t b{display:block;font-family:'Archivo';font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:3px;line-height:1.3;}
+.tech .t span{font-size:12.8px;line-height:1.45;color:var(--ink-soft);}
+
+/* CARDS (3-col) */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.card{
+  position:relative;
+  background:#fff;border:1.5px solid var(--line);
+  border-radius:18px;padding:26px 22px 24px;
+  overflow:hidden;
+}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad);}
+.card .k{
+  font-family:'Archivo';font-weight:900;font-size:11.5px;
+  letter-spacing:1.8px;text-transform:uppercase;
+  color:var(--magenta);margin-bottom:10px;
+}
+.card h3{font-family:'Archivo';font-weight:800;font-size:18px;margin-bottom:9px;color:var(--ink);line-height:1.25;}
+.card p{font-size:13.5px;line-height:1.5;color:var(--ink-soft);}
+
+/* VS COMPARISON BLOCK */
+.versus{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:0;
+  background:#fff;border:1.5px solid var(--line);
+  border-radius:20px;overflow:hidden;
+  position:relative;
+}
+.vs-col{padding:28px 28px 26px;}
+.vs-col.left{background:#FFF8F0;border-right:1px dashed var(--line);}
+.vs-col.right{background:var(--cream);}
+.vs-col .head-vs{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+}
+.vs-col .icon-vs{
+  width:42px;height:42px;border-radius:11px;flex:none;
+  display:grid;place-items:center;
+  font-family:'Archivo';font-weight:900;font-size:20px;color:#fff;
+}
+.vs-col.left .icon-vs{background:#2B7DE9;}
+.vs-col.right .icon-vs{background:#16A085;}
+.vs-col .head-vs h4{font-family:'Archivo';font-weight:800;font-size:20px;color:var(--ink);line-height:1.15;}
+.vs-col ul{list-style:none;padding:0;margin:0;}
+.vs-col ul li{
+  position:relative;padding:8px 0 8px 22px;
+  font-size:13.8px;line-height:1.45;color:var(--ink-soft);
+  border-bottom:1px dashed rgba(0,0,0,.06);
+}
+.vs-col ul li:last-child{border-bottom:none;}
+.vs-col ul li::before{
+  content:"";position:absolute;left:4px;top:14px;
+  width:8px;height:8px;border-radius:50%;
+}
+.vs-col.left ul li::before{background:#2B7DE9;}
+.vs-col.right ul li::before{background:#16A085;}
+.vs-col ul li b{color:var(--ink);font-weight:600;}
+
+.vs-middle{
+  align-self:stretch;display:grid;place-items:center;
+  background:var(--grad);min-width:60px;
+}
+.vs-middle .vs-label{
+  font-family:'Archivo';font-weight:900;font-size:24px;color:#fff;
+  letter-spacing:1px;transform:rotate(-90deg);white-space:nowrap;
+}
+
+.vs-footer{
+  margin-top:14px;
+  background:#fff;border:1.5px solid var(--magenta);
+  border-radius:14px;padding:16px 22px;
+  font-size:14px;line-height:1.5;color:var(--ink);
+  display:flex;gap:12px;align-items:center;
+}
+.vs-footer .star{
+  font-family:'Archivo';font-weight:900;color:var(--magenta);
+  font-size:22px;flex:none;line-height:1;
+}
+
+/* ZONES (4-grid) */
+.zones{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.zone{
+  position:relative;
+  background:#fff;border:1.5px solid var(--line);
+  border-radius:16px;padding:22px 22px 20px;
+  display:flex;gap:18px;align-items:flex-start;
+}
+.zone .num-big{
+  font-family:'Archivo';font-weight:900;font-size:34px;
+  background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:1;flex:none;min-width:50px;
+}
+.zone .tx h4{font-family:'Archivo';font-weight:800;font-size:16px;margin-bottom:6px;color:var(--ink);line-height:1.25;}
+.zone .tx p{font-size:13px;line-height:1.5;color:var(--ink-soft);}
+
+/* DARK ANATOMY */
+.anatomy{
+  background:linear-gradient(135deg,#231419,#3a1f2c);
+  border-radius:20px;padding:34px 36px;color:#fff;
+}
+.anatomy h3{font-family:'Archivo';font-weight:800;font-size:21px;margin-bottom:6px;}
+.anatomy .sub-d{font-size:13.5px;opacity:.7;margin-bottom:24px;}
+.anat-row{display:flex;align-items:flex-start;gap:18px;margin-bottom:14px;}
+.anat-row .bar{width:6px;align-self:stretch;border-radius:4px;flex:none;min-height:38px;}
+.anat-row .label{font-family:'Archivo';font-weight:800;font-size:13.5px;width:185px;flex:none;letter-spacing:.3px;line-height:1.3;padding-top:2px;}
+.anat-row .desc{font-size:13px;line-height:1.5;opacity:.85;padding-top:1px;}
+.c-1{background:#3ED598;} .t-1{color:#3ED598;}
+.c-2{background:#5B8DEF;} .t-2{color:#85AdF7;}
+.c-3{background:#FFB547;} .t-3{color:#FFC97A;}
+.c-4{background:var(--magenta);} .t-4{color:#FF6BB8;}
+.c-5{background:#A98BFF;} .t-5{color:#C2AEFF;}
+.c-6{background:var(--red);} .t-6{color:#FF8A82;}
+.c-7{background:#5BCFEA;} .t-7{color:#8FE0F0;}
+
+/* DARK SUB-BLOCKS */
+.dark-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;
+}
+.db{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:18px 20px;
+}
+.db .tag{
+  font-family:'Archivo';font-weight:800;font-size:11.5px;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:10px;line-height:1.3;
+  color:#FF6BB8;
+}
+.db p{font-size:13px;line-height:1.55;opacity:.9;}
+.db p b{color:#fff;font-weight:600;opacity:1;}
+
+/* DARK STEPS (for open / sync) */
+.dark-steps{
+  margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+}
+.dark-step{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:12px;padding:14px 14px 12px;
+}
+.dark-step .ds-num{
+  font-family:'Archivo';font-weight:900;font-size:18px;color:#FFC97A;margin-bottom:5px;
+}
+.dark-step h6{font-family:'Archivo';font-weight:800;font-size:12.5px;color:#fff;line-height:1.25;margin-bottom:4px;letter-spacing:.2px;}
+.dark-step p{font-size:11.5px;line-height:1.4;opacity:.78;color:#fff;}
+
+/* CLOSER */
+.closer{
+  margin-top:44px;background:var(--grad);border-radius:20px;
+  padding:32px 40px;color:#fff;display:flex;gap:26px;align-items:center;
+}
+.closer .ic{font-family:'Archivo';font-weight:900;font-size:46px;line-height:1;opacity:.9;flex:none;}
+.closer .tx h4{font-family:'Archivo';font-weight:800;font-size:20px;margin-bottom:6px;line-height:1.25;}
+.closer .tx p{font-size:14.5px;line-height:1.55;font-weight:300;opacity:.96;}
+
+.foot{
+  text-align:center;padding:24px;font-size:12px;color:var(--ink-soft);
+  border-top:1px solid var(--line);font-family:'Archivo';letter-spacing:.5px;
+}
+.foot b{color:var(--magenta);}
+
+@media(max-width:760px){
+  .head h1{font-size:42px;}
+  .head h1 .sub{font-size:22px;}
+  .head .brand{position:static;text-align:left;margin-bottom:14px;}
+  .body{padding:36px 26px;}
+  .intro-grid,.three,.tech-grid,.tech-grid.three-col,.zones,.dark-grid{grid-template-columns:1fr;}
+  .dark-steps{grid-template-columns:1fr 1fr;}
+  .versus{grid-template-columns:1fr;}
+  .vs-col.left{border-right:none;border-bottom:1px dashed var(--line);}
+  .vs-middle{min-height:50px;}
+  .vs-middle .vs-label{transform:none;}
+  .head{padding:40px 30px;}
+  .anat-row{flex-wrap:wrap;}
+  .anat-row .label{width:auto;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="brand">
+      <div class="m1">multimèdia</div>
+      <div class="m2">TARRAGONA</div>
+    </div>
+    <span class="badge"><span class="play"></span> Mòdul 3</span>
+    <h1>SharePoint<span class="sub">L'oficina digital compartida</span></h1>
+    <p class="lede">SharePoint és l'eina de Microsoft pensada per a la <b>gestió documental i el treball en equip</b> dins d'una organització. Combina emmagatzematge, espais web per a equips, comunicació interna, cerca avançada i control de permisos en una sola plataforma.</p>
+  </header>
+
+  <div class="body">
+
+    <!-- 01 - QUÈ ÉS SHAREPOINT -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">01</span><h2>Què és SharePoint?</h2><span class="rule"></span>
+      </div>
+      <div class="intro-grid">
+        <div class="pill"><span class="dot"></span><p><b>Espai compartit, no personal.</b> A diferència de OneDrive, equips senceres poden col·laborar, organitzar continguts i compartir informació.</p></div>
+        <div class="pill"><span class="dot"></span><p><b>Part de Microsoft 365.</b> No s'instal·la com un programa: forma part de l'ecosistema i s'hi accedeix des de microsoft365.com.</p></div>
+        <div class="pill"><span class="dot"></span><p><b>L'oficina digital de l'organització.</b> Documents, intranet, notícies internes i pàgines d'equip en una sola plataforma.</p></div>
+        <div class="pill"><span class="dot"></span><p><b>Cerca i permisos avançats.</b> Troba qualsevol cosa dins l'organització i controla qui pot veure o editar cada arxiu.</p></div>
+      </div>
+    </section>
+
+    <!-- 02 - QUÈ HI POTS FER -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">02</span><h2>Què hi pots fer?</h2><span class="rule"></span>
+      </div>
+
+      <div class="cat-label">
+        <span class="pin"></span>
+        <h4>Gestió documental</h4>
+        <span class="sub">la base de SharePoint</span>
+      </div>
+      <div class="three">
+        <div class="card">
+          <div class="k">01 · Organitzar</div>
+          <h3>Emmagatzemar en biblioteques</h3>
+          <p>Guarda informació des de qualsevol dispositiu i ordena-la en biblioteques estructurades per departaments o projectes.</p>
+        </div>
+        <div class="card">
+          <div class="k">02 · Versions</div>
+          <h3>Control de versions</h3>
+          <p>Veu l'historial complet de canvis de cada document i recupera versions anteriors si t'has equivocat.</p>
+        </div>
+        <div class="card">
+          <div class="k">03 · Permisos</div>
+          <h3>Permisos per document</h3>
+          <p>Decideix qui pot veure o editar cada arxiu de manera individual. Protecció granular de la informació.</p>
+        </div>
+      </div>
+
+      <div class="cat-label">
+        <span class="pin"></span>
+        <h4>Treball en equip</h4>
+        <span class="sub">funcions pensades per col·laborar</span>
+      </div>
+      <div class="three">
+        <div class="card">
+          <div class="k">04 · Edició</div>
+          <h3>Edició en línia simultània</h3>
+          <p>Diversos usuaris editen alhora el mateix Word, Excel o PowerPoint sense xocs. Sincronització immediata.</p>
+        </div>
+        <div class="card">
+          <div class="k">05 · Notícies</div>
+          <h3>Comunicació interna</h3>
+          <p>Publicacions, anuncis i actualitzacions per mantenir tot l'equip al dia. Notícies, calendaris i tasques.</p>
+        </div>
+        <div class="card">
+          <div class="k">06 · Offline</div>
+          <h3>Treball sense connexió</h3>
+          <p>Sincronitza les biblioteques amb el teu PC: edita arxius sense Internet i els canvis pujaran al núvol després.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 - SHAREPOINT VS ONEDRIVE -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">03</span><h2>SharePoint vs OneDrive</h2><span class="rule"></span>
+      </div>
+      <div class="versus">
+        <div class="vs-col left">
+          <div class="head-vs">
+            <div class="icon-vs">O</div>
+            <h4>OneDrive</h4>
+          </div>
+          <ul>
+            <li><b>Espai personal</b> de cada usuari</li>
+            <li>Documents <b>privats</b> per defecte</li>
+            <li>Tu <b>controles qui hi accedeix</b></li>
+            <li>El teu <b>calaix digital</b> individual</li>
+          </ul>
+        </div>
+        <div class="vs-middle"><div class="vs-label">VS</div></div>
+        <div class="vs-col right">
+          <div class="head-vs">
+            <div class="icon-vs">S</div>
+            <h4>SharePoint</h4>
+          </div>
+          <ul>
+            <li><b>Espai compartit</b> per a l'organització</li>
+            <li>Documents <b>d'equip o organització</b></li>
+            <li>Permisos <b>gestionats per equips</b></li>
+            <li><b>L'oficina digital</b> comuna</li>
+          </ul>
+        </div>
+      </div>
+      <div class="vs-footer">
+        <span class="star">★</span>
+        <span>A OneDrive els arxius són <b>teus i només els comparteixes si vols</b>. A SharePoint els documents són <b>d'equip per defecte</b>.</span>
+      </div>
+
+      <div class="cat-label" style="margin-top:28px;">
+        <span class="pin"></span>
+        <h4>Quan utilitzar SharePoint?</h4>
+        <span class="sub">cinc escenaris típics on aporta valor</span>
+      </div>
+      <div class="tech-grid">
+        <div class="tech"><span class="n">01</span><div class="t"><b>Documents d'equip</b><span>Diversos companys del mateix departament necessiten accedir al mateix document.</span></div></div>
+        <div class="tech"><span class="n">02</span><div class="t"><b>Projectes col·laboratius</b><span>Un projecte té diversos participants treballant alhora en arxius compartits.</span></div></div>
+        <div class="tech"><span class="n">03</span><div class="t"><b>Recursos comuns</b><span>Manuals, plantilles i polítiques que ha de consultar tota l'empresa.</span></div></div>
+        <div class="tech"><span class="n">04</span><div class="t"><b>Portals interns</b><span>Llocs web amb informació rellevant per a un departament o àrea concreta.</span></div></div>
+        <div class="tech" style="grid-column:1 / -1;"><span class="n">05</span><div class="t"><b>Comunicacions internes</b><span>Notícies, anuncis i actualitzacions per a tot l'equip de l'organització.</span></div></div>
+      </div>
+    </section>
+
+    <!-- 04 - ACCEDIR I INTERFÍCIE -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">04</span><h2>Accedir i conèixer la interfície</h2><span class="rule"></span>
+      </div>
+
+      <div class="cat-label">
+        <span class="pin"></span>
+        <h4>Com s'hi entra</h4>
+        <span class="sub">SharePoint no s'instal·la — viu dins de Microsoft 365</span>
+      </div>
+      <div class="tech-grid three-col">
+        <div class="tech"><span class="n">01</span><div class="t"><b>Ves a microsoft365.com</b><span>El portal central de totes les aplicacions de Microsoft.</span></div></div>
+        <div class="tech"><span class="n">02</span><div class="t"><b>Credencials corporatives</b><span>Compte de l'organització (no Hotmail/Gmail) + 2FA si està activada.</span></div></div>
+        <div class="tech"><span class="n">03</span><div class="t"><b>Obre SharePoint</b><span>Mosaic verd amb la "S". Si no el veus, fes clic a l'iniciador d'apps.</span></div></div>
+      </div>
+
+      <div class="cat-label" style="margin-top:24px;">
+        <span class="pin"></span>
+        <h4>Les quatre zones de la pantalla d'inici</h4>
+        <span class="sub">on es troba cada cosa</span>
+      </div>
+      <div class="zones">
+        <div class="zone">
+          <div class="num-big">01</div>
+          <div class="tx">
+            <h4>Panell esquerre</h4>
+            <p>Navegació personal: <b>Seguint</b> (favorits), <b>Recents</b>, <b>Guardat per més tard</b> i <b>Vincles destacats</b> de l'organització.</p>
+          </div>
+        </div>
+        <div class="zone">
+          <div class="num-big">02</div>
+          <div class="tx">
+            <h4>Zona central</h4>
+            <p>Els teus <b>llocs freqüents en format de targeta</b>. Cada targeta mostra l'activitat recent i obre directament el lloc.</p>
+          </div>
+        </div>
+        <div class="zone">
+          <div class="num-big">03</div>
+          <div class="tx">
+            <h4>Barra superior</h4>
+            <p>Logo, <b>barra de cerca</b>, "+ Crea un lloc" i "+ Crea publicació". L'accés ràpid a les accions principals.</p>
+          </div>
+        </div>
+        <div class="zone">
+          <div class="num-big">04</div>
+          <div class="tx">
+            <h4>Panell dret</h4>
+            <p><b>Notícies de llocs</b>, llocs freqüents amb activitat i <b>llocs suggerits</b> basats en el teu rol i les teves cerques.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-label" style="margin-top:24px;">
+        <span class="pin"></span>
+        <h4>Cerca i filtres</h4>
+        <span class="sub">la barra de cerca cerca dins dels documents, no només als títols</span>
+      </div>
+      <div class="tech-grid">
+        <div class="tech"><span class="n">01</span><div class="t"><b>Arxius</b><span>Només documents: Word, Excel, PDF, imatges o qualsevol fitxer.</span></div></div>
+        <div class="tech"><span class="n">02</span><div class="t"><b>Llocs</b><span>Només espais de SharePoint per accedir a portals i llocs d'equip.</span></div></div>
+        <div class="tech"><span class="n">03</span><div class="t"><b>Contactes</b><span>Persones de l'organització, útil per buscar companys o experts.</span></div></div>
+        <div class="tech"><span class="n">04</span><div class="t"><b>Notícies</b><span>Publicacions i comunicats interns de l'organització.</span></div></div>
+      </div>
+    </section>
+
+    <!-- 05 - COL·LABORAR (DARK) -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">05</span><h2>Col·laborar: el cor de SharePoint</h2><span class="rule"></span>
+      </div>
+      <div class="anatomy">
+        <h3>Tres maneres de compartir un document</h3>
+        <p class="sub-d">Compartir no és adjuntar. Dones accés al document original, no a una còpia: tothom veu sempre l'última versió.</p>
+
+        <div class="anat-row"><span class="bar c-1"></span><span class="label t-1">1 · Convidar persones</span><span class="desc">La més directa. Escriu noms o correus, ajusta permisos (editar/visualitzar) i afegeix un missatge si vols.</span></div>
+        <div class="anat-row"><span class="bar c-2"></span><span class="label t-2">2 · Copiar el vincle</span><span class="desc">Genera una URL que pots enganxar a Teams, Slack o missatgeria. Útil per compartir amb molta gent alhora.</span></div>
+        <div class="anat-row" style="margin-bottom:0;"><span class="bar c-3"></span><span class="label t-3">3 · Via Outlook</span><span class="desc">Obre un correu nou ja preparat amb el vincle al cos del missatge. Per deixar constància o continuar una conversa.</span></div>
+
+        <div class="dark-grid">
+          <div class="db">
+            <div class="tag">📂 Obrir un document</div>
+            <p>Entra al lloc → obre la biblioteca (normalment <b>"Documents"</b>) → fes clic sobre l'arxiu → tria si l'obres <b>al navegador</b> o a l'<b>aplicació d'escriptori</b> (Word, Excel…).</p>
+          </div>
+          <div class="db">
+            <div class="tag">🔄 Sincronitzar amb el PC</div>
+            <p>Els arxius apareixen a l'Explorador de Windows com una carpeta normal. Pots editar-los <b>sense connexió</b> i els canvis pujaran sols al núvol després.</p>
+          </div>
+        </div>
+
+        <div class="dark-steps">
+          <div class="dark-step">
+            <div class="ds-num">01</div>
+            <h6>Vés a la biblioteca</h6>
+            <p>Obre la biblioteca a sincronitzar.</p>
+          </div>
+          <div class="dark-step">
+            <div class="ds-num">02</div>
+            <h6>Clica "···" i "Sincronitza"</h6>
+            <p>Des del menú d'accions.</p>
+          </div>
+          <div class="dark-step">
+            <div class="ds-num">03</div>
+            <h6>Inicia sessió</h6>
+            <p>Amb el compte professional.</p>
+          </div>
+          <div class="dark-step">
+            <div class="ds-num">04</div>
+            <h6>Finalitza i espera</h6>
+            <p>Els arxius baixen al teu PC.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 - CREAR UN GRUP -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">06</span><h2>Crear un lloc de grup propi</h2><span class="rule"></span>
+      </div>
+
+      <p style="font-size:14.5px;line-height:1.55;color:var(--ink-soft);margin-bottom:22px;max-width:780px;">Un lloc de grup és més que un espai web: <b style="color:var(--ink);">connecta persones, recursos i comunicació</b>. SharePoint crea automàticament un grup de Microsoft 365 amb correu compartit i calendari comú.</p>
+
+      <div class="cat-label">
+        <span class="pin"></span>
+        <h4>Procediment de creació</h4>
+        <span class="sub">des de la pàgina principal de SharePoint</span>
+      </div>
+      <div class="tech-grid">
+        <div class="tech"><span class="n">01</span><div class="t"><b>Clic a "+ Crea un lloc"</b><span>Botó superior de la pàgina principal de SharePoint.</span></div></div>
+        <div class="tech"><span class="n">02</span><div class="t"><b>Selecciona "Lloc de grup"</b><span>L'opció que connecta persones i recursos amb correu i calendari compartits.</span></div></div>
+        <div class="tech"><span class="n">03</span><div class="t"><b>Posa-hi nom i descripció</b><span>El sistema comprova que el nom estigui disponible. Explica breument el propòsit.</span></div></div>
+        <div class="tech"><span class="n">04</span><div class="t"><b>Tria la privacitat</b><span>Públic dins de l'organització o privat només per a membres convidats.</span></div></div>
+      </div>
+
+      <div class="cat-label" style="margin-top:24px;">
+        <span class="pin"></span>
+        <h4>Configuració final</h4>
+        <span class="sub">els quatre detalls que acaben de definir el lloc</span>
+      </div>
+      <div class="zones">
+        <div class="zone">
+          <div class="num-big">01</div>
+          <div class="tx">
+            <h4>Nivell de confidencialitat</h4>
+            <p>Públic, intern, confidencial… Defineix com es classifica la informació del lloc.</p>
+          </div>
+        </div>
+        <div class="zone">
+          <div class="num-big">02</div>
+          <div class="tx">
+            <h4>Idioma predeterminat</h4>
+            <p>L'idioma de la interfície del lloc. No es pot canviar més endavant.</p>
+          </div>
+        </div>
+        <div class="zone">
+          <div class="num-big">03</div>
+          <div class="tx">
+            <h4>Propietaris</h4>
+            <p>Qui pot gestionar i administrar el lloc, els permisos i la configuració.</p>
+          </div>
+        </div>
+        <div class="zone">
+          <div class="num-big">04</div>
+          <div class="tx">
+            <h4>Membres</h4>
+            <p>Qui hi pot col·laborar diàriament: editar arxius, publicar i participar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-grid" style="margin-top:18px;">
+        <div class="pill"><span class="dot"></span><p><b>Crear arxius des de SharePoint.</b> Dins de la biblioteca, clica "Nou" i tria Word, Excel, PowerPoint o OneNote. S'obre al navegador i es guarda sol.</p></div>
+        <div class="pill"><span class="dot"></span><p><b>Pujar arxius existents.</b> Arrossega el fitxer des de l'escriptori a la finestra del navegador. Queda disponible per a tot el grup automàticament.</p></div>
+      </div>
+    </section>
+
+    <!-- CLOSER -->
+    <div class="closer">
+      <div class="ic">S</div>
+      <div class="tx">
+        <h4>OneDrive és el teu calaix; SharePoint és l'oficina compartida</h4>
+        <p>Quan el treball és intrínsecament d'equip — projectes, manuals, portals interns o comunicacions corporatives — SharePoint és l'espai on tot l'equip pot construir, accedir i mantenir la informació viva.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    Mòdul 3 — SharePoint: L'oficina digital compartida &nbsp;·&nbsp; <b>multimèdia TARRAGONA</b>
+  </div>
+
+</div>
+</body>
+</html>

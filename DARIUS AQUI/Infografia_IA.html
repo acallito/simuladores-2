@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografia Mòdul 6 — IA Multimodel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Archivo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --magenta:#E6007E;     /* rosa corporatiu Multimèdia */
+  --magenta-deep:#C1006B;
+  --red:#E2231A;         /* vermell del logo */
+  --red-deep:#B81710;
+  --ink:#1A1014;
+  --ink-soft:#4A3540;
+  --paper:#FFFFFF;
+  --cream:#FFF5FA;
+  --line:#F3CFE2;
+  --grad:linear-gradient(135deg,var(--red) 0%,var(--magenta) 100%);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Sora',sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(230,0,126,.07), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(226,35,26,.07), transparent 40%),
+    #FBFBFC;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding:46px 20px;
+}
+
+.sheet{
+  max-width:1080px;
+  margin:0 auto;
+  background:var(--paper);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 40px 90px -40px rgba(193,0,107,.45), 0 0 0 1px rgba(0,0,0,.04);
+}
+
+/* ---------- HEADER ---------- */
+.head{
+  position:relative;
+  background:var(--grad);
+  padding:54px 56px 60px;
+  color:#fff;
+  overflow:hidden;
+}
+.head::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px);
+  opacity:.6;
+}
+.head .badge{
+  position:relative;
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.4);
+  padding:8px 18px;border-radius:50px;
+  font-family:'Archivo';font-weight:700;font-size:12.5px;
+  letter-spacing:2.5px;text-transform:uppercase;
+  backdrop-filter:blur(4px);
+}
+.head .badge .play{
+  width:0;height:0;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;
+  border-left:9px solid #fff;
+}
+.head h1{
+  position:relative;
+  font-family:'Archivo';font-weight:900;
+  font-size:62px;line-height:.98;margin-top:22px;
+  letter-spacing:-1.5px;
+}
+.head h1 .sub{display:block;font-size:30px;font-weight:700;opacity:.92;margin-top:6px;letter-spacing:-.5px;}
+.head p.lede{
+  position:relative;
+  max-width:620px;margin-top:20px;
+  font-size:16px;line-height:1.55;font-weight:300;opacity:.95;
+}
+.head .brand{
+  position:absolute;top:54px;right:56px;
+  text-align:right;font-family:'Archivo';
+  line-height:1;
+}
+.head .brand .m1{font-weight:400;font-size:20px;opacity:.95;}
+.head .brand .m2{font-weight:900;font-size:21px;letter-spacing:2px;}
+
+/* ---------- BODY ---------- */
+.body{padding:50px 56px 56px;}
+
+.section-tag{
+  display:flex;align-items:center;gap:14px;
+  margin:0 0 26px;
+}
+.section-tag .num{
+  font-family:'Archivo';font-weight:900;font-size:15px;
+  color:#fff;background:var(--grad);
+  width:34px;height:34px;border-radius:9px;
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 8px 18px -8px rgba(230,0,126,.7);
+}
+.section-tag h2{
+  font-family:'Archivo';font-weight:800;font-size:23px;
+  color:var(--ink);letter-spacing:-.4px;
+}
+.section-tag .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent);border-radius:2px;}
+
+.block{margin-bottom:50px;}
+
+/* intro pills */
+.intro-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.pill{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:16px;padding:18px 20px;
+}
+.pill .dot{
+  width:11px;height:11px;border-radius:50%;flex:none;margin-top:5px;
+  background:var(--grad);
+}
+.pill p{font-size:14.5px;line-height:1.5;color:var(--ink-soft);}
+.pill p b{color:var(--ink);font-weight:600;}
+
+/* structure three columns */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.card{
+  position:relative;
+  background:#fff;border:1.5px solid var(--line);
+  border-radius:18px;padding:26px 22px 24px;
+  overflow:hidden;
+}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad);}
+.card .k{
+  font-family:'Archivo';font-weight:900;font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--magenta);margin-bottom:10px;
+}
+.card h3{font-family:'Archivo';font-weight:800;font-size:19px;margin-bottom:9px;color:var(--ink);}
+.card p{font-size:13.8px;line-height:1.5;color:var(--ink-soft);}
+
+/* technique list */
+.tech-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;}
+.tech{
+  display:flex;gap:15px;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);
+  border-left:4px solid var(--magenta);
+  border-radius:12px;padding:16px 18px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.tech:nth-child(even){border-left-color:var(--red);}
+.tech:hover{transform:translateX(3px);box-shadow:0 12px 24px -16px rgba(230,0,126,.6);}
+.tech .n{
+  font-family:'Archivo';font-weight:900;font-size:18px;
+  color:var(--magenta);flex:none;width:26px;line-height:1.1;
+}
+.tech:nth-child(even) .n{color:var(--red);}
+.tech .t b{display:block;font-family:'Archivo';font-weight:700;font-size:15px;color:var(--ink);margin-bottom:3px;}
+.tech .t span{font-size:13px;line-height:1.45;color:var(--ink-soft);}
+
+/* contrast examples */
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;}
+.ex{border-radius:14px;padding:20px 22px;font-size:14px;line-height:1.5;}
+.ex.bad{background:#FFF0EF;border:1.5px dashed var(--red);}
+.ex.good{background:var(--cream);border:1.5px solid var(--magenta);}
+.ex .lbl{font-family:'Archivo';font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.ex.bad .lbl{color:var(--red-deep);}
+.ex.good .lbl{color:var(--magenta-deep);}
+.ex .mark{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900;}
+.ex.bad .mark{background:var(--red);}
+.ex.good .mark{background:var(--magenta);}
+.ex code{font-family:'Sora';font-style:italic;color:var(--ink);}
+
+/* perfect prompt anatomy */
+.anatomy{
+  background:linear-gradient(135deg,#231419,#3a1f2c);
+  border-radius:20px;padding:34px 36px;color:#fff;
+}
+.anatomy h3{font-family:'Archivo';font-weight:800;font-size:21px;margin-bottom:6px;}
+.anatomy .sub{font-size:13.5px;opacity:.7;margin-bottom:24px;}
+.anat-row{display:flex;align-items:center;gap:18px;margin-bottom:14px;}
+.anat-row .bar{width:6px;align-self:stretch;border-radius:4px;flex:none;}
+.anat-row .label{font-family:'Archivo';font-weight:800;font-size:14px;width:130px;flex:none;letter-spacing:.3px;}
+.anat-row .desc{font-size:13.5px;line-height:1.45;opacity:.82;}
+.c-meta{background:#3ED598;}
+.c-format{background:#5B8DEF;}
+.c-warn{background:var(--red);}
+.c-ctx{background:var(--magenta);}
+.t-meta{color:#3ED598;}.t-format{color:#85AdF7;}.t-warn{color:#FF8A82;}.t-ctx{color:#FF6BB8;}
+
+/* closing strip */
+.closer{
+  margin-top:44px;background:var(--grad);border-radius:20px;
+  padding:32px 40px;color:#fff;display:flex;gap:26px;align-items:center;
+}
+.closer .ic{font-family:'Archivo';font-weight:900;font-size:46px;line-height:1;opacity:.9;flex:none;}
+.closer .tx h4{font-family:'Archivo';font-weight:800;font-size:20px;margin-bottom:6px;}
+.closer .tx p{font-size:14.5px;line-height:1.5;font-weight:300;opacity:.96;}
+
+.foot{
+  text-align:center;padding:24px;font-size:12px;color:var(--ink-soft);
+  border-top:1px solid var(--line);font-family:'Archivo';letter-spacing:.5px;
+}
+.foot b{color:var(--magenta);}
+
+@media(max-width:760px){
+  .head h1{font-size:42px;}
+  .head h1 .sub{font-size:22px;}
+  .head .brand{position:static;text-align:left;margin-bottom:14px;}
+  .body{padding:36px 26px;}
+  .intro-grid,.three,.tech-grid,.examples{grid-template-columns:1fr;}
+  .head{padding:40px 30px;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="brand">
+      <div class="m1">multimèdia</div>
+      <div class="m2">TARRAGONA</div>
+    </div>
+    <span class="badge"><span class="play"></span> Mòdul 6</span>
+    <h1>IA Multimodel<span class="sub">L'art del prompting</span></h1>
+    <p class="lede">El primer resultat d'una IA rarament és el millor possible, i això és normal. El prompt perfecte no surt a la primera: la clau és veure el procés com una <b>conversa iterativa</b>, no com una resposta tancada.</p>
+  </header>
+
+  <div class="body">
+
+    <!-- INTRO -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">01</span><h2>Introducció al prompting</h2><span class="rule"></span>
+      </div>
+      <div class="intro-grid">
+        <div class="pill"><span class="dot"></span><p><b>Guiar el model</b> perquè ens doni la millor resposta possible. El més important és el context.</p></div>
+        <div class="pill"><span class="dot"></span><p>Les eines d'IA permeten mantenir un <b>diàleg continu</b> amb l'usuari.</p></div>
+        <div class="pill"><span class="dot"></span><p>Si la resposta no et convenç, pots demanar que es <b>modifiqui, ampliï o redueixi</b>.</p></div>
+        <div class="pill"><span class="dot"></span><p>Cada cicle de preguntes i respostes <b>refina la comprensió</b> i el resultat.</p></div>
+      </div>
+    </section>
+
+    <!-- STRUCTURE -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">02</span><h2>Estructura del prompt</h2><span class="rule"></span>
+      </div>
+      <div class="three">
+        <div class="card">
+          <div class="k">Objectiu</div>
+          <h3>Què vols que faci?</h3>
+          <p>Resumir, traduir, ordenar, generar un post, una carta, una poesia… L'objectiu ha de ser clar i directe.</p>
+        </div>
+        <div class="card">
+          <div class="k">Context</div>
+          <h3>Per què ho necessites?</h3>
+          <p>A qui afecta? Què vols aconseguir? Com més informació donis, menys haurà d'interpretar la IA per tu.</p>
+        </div>
+        <div class="card">
+          <div class="k">Expectatives</div>
+          <h3>Com ha de respondre?</h3>
+          <p>Quin format, quin to i quina font d'informació esperes. Pots ajustar-ho a la complexitat de la petició.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BASIC RULES / CONTRAST -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">03</span><h2>Ves al gra i sense protocols</h2><span class="rule"></span>
+      </div>
+      <div class="examples">
+        <div class="ex bad">
+          <div class="lbl"><span class="mark">✕</span> Evita-ho</div>
+          <code>"Em preguntava si podries, si us plau, donar-me alguns suggeriments per millorar la meva productivitat…"</code>
+        </div>
+        <div class="ex good">
+          <div class="lbl"><span class="mark">✓</span> Millor així</div>
+          <code>"Dona'm suggeriments per millorar la meva productivitat al treball."</code>
+        </div>
+      </div>
+      <div class="intro-grid" style="margin-top:16px;">
+        <div class="pill"><span class="dot"></span><p>Frases massa educades o formals <b>afegeixen soroll</b> i desvien el focus.</p></div>
+        <div class="pill"><span class="dot"></span><p>Paraules com "si us plau" o "podries" <b>no ajuden el model</b> i poden distorsionar la resposta.</p></div>
+      </div>
+    </section>
+
+    <!-- ADVANCED TECHNIQUES -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">04</span><h2>Tècniques avançades</h2><span class="rule"></span>
+      </div>
+      <div class="tech-grid">
+        <div class="tech"><span class="n">01</span><div class="t"><b>Especifica a qui va dirigit</b><span>"…per a una audiència d'artistes visuals" adapta vocabulari i nivell.</span></div></div>
+        <div class="tech"><span class="n">02</span><div class="t"><b>Instruccions en positiu</b><span>Els models responen millor a què SÍ fer que a què no fer.</span></div></div>
+        <div class="tech"><span class="n">03</span><div class="t"><b>Fes servir delimitadors</b><span>Separa instrucció, contingut i context amb //, ---, salts de línia.</span></div></div>
+        <div class="tech"><span class="n">04</span><div class="t"><b>Posa exemples</b><span>Mostra models de referència de l'estil i format que busques.</span></div></div>
+        <div class="tech"><span class="n">05</span><div class="t"><b>Divideix tasques complexes</b><span>Trencar en passos petits evita errors i millora la precisió.</span></div></div>
+        <div class="tech"><span class="n">06</span><div class="t"><b>Adapta el nivell</b><span>"Explica-ho com si tingués 11 anys" o "per a un estudiant universitari".</span></div></div>
+        <div class="tech"><span class="n">07</span><div class="t"><b>Paraules clau "HAS DE"</b><span>Senyals forts perquè el model presti atenció als punts prioritaris.</span></div></div>
+        <div class="tech"><span class="n">08</span><div class="t"><b>"Pensa pas a pas"</b><span>Activa el processament seqüencial i redueix la càrrega cognitiva.</span></div></div>
+        <div class="tech"><span class="n">09</span><div class="t"><b>Sigues imparcial</b><span>Demana neutralitat per evitar respostes esbiaixades o estereotips.</span></div></div>
+        <div class="tech"><span class="n">10</span><div class="t"><b>Assigna un rol</b><span>"Actua com a coach de lideratge" enfoca estil i contingut.</span></div></div>
+        <div class="tech"><span class="n">11</span><div class="t"><b>Repeteix paraules clau</b><span>Reforça quins conceptes han de tenir més protagonisme.</span></div></div>
+        <div class="tech"><span class="n">12</span><div class="t"><b>Comença tu la resposta</b><span>Donar un inici concret guia el to i la coherència de tot el text.</span></div></div>
+        <div class="tech"><span class="n">13</span><div class="t"><b>Defineix les fonts</b><span>Indica quines fonts ha d'utilitzar o quines ha d'ignorar.</span></div></div>
+        <div class="tech"><span class="n">14</span><div class="t"><b>Especifica l'idioma</b><span>Llengua o dialecte concret: "espanyol d'Espanya", "català"…</span></div></div>
+        <div class="tech"><span class="n">15</span><div class="t"><b>Permet que pregunti</b><span>Deixa que la IA et faci preguntes abans de respondre.</span></div></div>
+        <div class="tech"><span class="n">16</span><div class="t"><b>Afegeix tota la info</b><span>"Agrega tota la informació necessària" força respostes completes.</span></div></div>
+      </div>
+    </section>
+
+    <!-- PERFECT PROMPT ANATOMY -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">05</span><h2>El prompt perfecte</h2><span class="rule"></span>
+      </div>
+      <div class="anatomy">
+        <h3>Anatomia d'un bon prompt</h3>
+        <p class="sub">Quatre parts que el model identifica i processa per separat</p>
+        <div class="anat-row"><span class="bar c-meta"></span><span class="label t-meta">Meta / Objectiu</span><span class="desc">Què vols obtenir, amb la condició clau que el faci únic i útil.</span></div>
+        <div class="anat-row"><span class="bar c-format"></span><span class="label t-format">Format resposta</span><span class="desc">Com vols rebre-ho: camps concrets, ordre, nombre de resultats.</span></div>
+        <div class="anat-row"><span class="bar c-warn"></span><span class="label t-warn">Advertències</span><span class="desc">Comprovacions: que la informació sigui correcta i existeixi de debò.</span></div>
+        <div class="anat-row" style="margin-bottom:0;"><span class="bar c-ctx"></span><span class="label t-ctx">Context addicional</span><span class="desc">Detalls personals i preferències que afinen i personalitzen el resultat.</span></div>
+      </div>
+    </section>
+
+    <!-- CLOSER -->
+    <div class="closer">
+      <div class="ic">”</div>
+      <div class="tx">
+        <h4>El prompting és com una conversa intel·ligent</h4>
+        <p>Com millor et comuniquis amb la IA, millors seran les respostes. No cal encertar a la primera: la claredat és clau i, amb sentit comú i constància, en trauràs el màxim partit.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    Taller d'IA Multimodel Aplicada a la Gestió i la Productivitat &nbsp;·&nbsp; <b>multimèdia TARRAGONA</b>
+  </div>
+
+</div>
+</body>
+</html>

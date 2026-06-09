@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografia Mòdul 2 — Creació de Plantilles</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Archivo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --magenta:#E6007E;
+  --magenta-deep:#C1006B;
+  --red:#E2231A;
+  --red-deep:#B81710;
+  --ink:#1A1014;
+  --ink-soft:#4A3540;
+  --paper:#FFFFFF;
+  --cream:#FFF5FA;
+  --line:#F3CFE2;
+  --grad:linear-gradient(135deg,var(--red) 0%,var(--magenta) 100%);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Sora',sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(230,0,126,.07), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(226,35,26,.07), transparent 40%),
+    #FBFBFC;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding:46px 20px;
+}
+
+.sheet{
+  max-width:1080px;
+  margin:0 auto;
+  background:var(--paper);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 40px 90px -40px rgba(193,0,107,.45), 0 0 0 1px rgba(0,0,0,.04);
+}
+
+.head{
+  position:relative;
+  background:var(--grad);
+  padding:54px 56px 60px;
+  color:#fff;
+  overflow:hidden;
+}
+.head::before{
+  content:"";position:absolute;inset:0;
+  background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px);
+  opacity:.6;
+}
+.head .badge{
+  position:relative;
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.4);
+  padding:8px 18px;border-radius:50px;
+  font-family:'Archivo';font-weight:700;font-size:12.5px;
+  letter-spacing:2.5px;text-transform:uppercase;
+  backdrop-filter:blur(4px);
+}
+.head .badge .play{
+  width:0;height:0;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;
+  border-left:9px solid #fff;
+}
+.head h1{
+  position:relative;
+  font-family:'Archivo';font-weight:900;
+  font-size:62px;line-height:.98;margin-top:22px;
+  letter-spacing:-1.5px;
+}
+.head h1 .sub{display:block;font-size:30px;font-weight:700;opacity:.92;margin-top:6px;letter-spacing:-.5px;}
+.head p.lede{
+  position:relative;
+  max-width:620px;margin-top:20px;
+  font-size:16px;line-height:1.55;font-weight:300;opacity:.95;
+}
+.head .brand{
+  position:absolute;top:54px;right:56px;
+  text-align:right;font-family:'Archivo';
+  line-height:1;
+}
+.head .brand .m1{font-weight:400;font-size:20px;opacity:.95;}
+.head .brand .m2{font-weight:900;font-size:21px;letter-spacing:2px;}
+
+.body{padding:50px 56px 56px;}
+
+.section-tag{
+  display:flex;align-items:center;gap:14px;
+  margin:0 0 26px;
+}
+.section-tag .num{
+  font-family:'Archivo';font-weight:900;font-size:15px;
+  color:#fff;background:var(--grad);
+  width:34px;height:34px;border-radius:9px;
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 8px 18px -8px rgba(230,0,126,.7);
+}
+.section-tag h2{
+  font-family:'Archivo';font-weight:800;font-size:23px;
+  color:var(--ink);letter-spacing:-.4px;
+}
+.section-tag .rule{flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent);border-radius:2px;}
+
+.block{margin-bottom:50px;}
+
+.intro-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.pill{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:16px;padding:18px 20px;
+}
+.pill .dot{
+  width:11px;height:11px;border-radius:50%;flex:none;margin-top:5px;
+  background:var(--grad);
+}
+.pill p{font-size:14.5px;line-height:1.5;color:var(--ink-soft);}
+.pill p b{color:var(--ink);font-weight:600;}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.card{
+  position:relative;
+  background:#fff;border:1.5px solid var(--line);
+  border-radius:18px;padding:26px 22px 24px;
+  overflow:hidden;
+}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad);}
+.card .k{
+  font-family:'Archivo';font-weight:900;font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--magenta);margin-bottom:10px;
+}
+.card h3{font-family:'Archivo';font-weight:800;font-size:19px;margin-bottom:9px;color:var(--ink);}
+.card p{font-size:13.8px;line-height:1.5;color:var(--ink-soft);}
+
+.tech-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;}
+.tech{
+  display:flex;gap:15px;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);
+  border-left:4px solid var(--magenta);
+  border-radius:12px;padding:16px 18px;
+}
+.tech:nth-child(even){border-left-color:var(--red);}
+.tech .n{
+  font-family:'Archivo';font-weight:900;font-size:18px;
+  color:var(--magenta);flex:none;width:26px;line-height:1.1;
+}
+.tech:nth-child(even) .n{color:var(--red);}
+.tech .t b{display:block;font-family:'Archivo';font-weight:700;font-size:15px;color:var(--ink);margin-bottom:3px;}
+.tech .t span{font-size:13px;line-height:1.45;color:var(--ink-soft);}
+
+/* comparació dos columnes */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.col-card{
+  position:relative;
+  background:#fff;border:1.5px solid var(--line);
+  border-radius:18px;padding:28px 24px;
+  overflow:hidden;
+}
+.col-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad);}
+.col-card .k{
+  font-family:'Archivo';font-weight:900;font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--magenta);margin-bottom:12px;
+}
+.col-card h3{font-family:'Archivo';font-weight:800;font-size:18px;margin-bottom:14px;color:var(--ink);}
+.step-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.step-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  font-size:13.5px;line-height:1.45;color:var(--ink-soft);
+}
+.step-list li .sn{
+  font-family:'Archivo';font-weight:900;font-size:12px;
+  color:#fff;background:var(--grad);
+  min-width:22px;height:22px;border-radius:6px;
+  display:grid;place-items:center;flex:none;margin-top:1px;
+}
+
+.anatomy{
+  background:linear-gradient(135deg,#231419,#3a1f2c);
+  border-radius:20px;padding:34px 36px;color:#fff;
+}
+.anatomy h3{font-family:'Archivo';font-weight:800;font-size:21px;margin-bottom:6px;}
+.anatomy .sub{font-size:13.5px;opacity:.7;margin-bottom:24px;}
+.anat-row{display:flex;align-items:center;gap:18px;margin-bottom:14px;}
+.anat-row .bar{width:6px;align-self:stretch;border-radius:4px;flex:none;}
+.anat-row .label{font-family:'Archivo';font-weight:800;font-size:14px;width:180px;flex:none;letter-spacing:.3px;}
+.anat-row .desc{font-size:13.5px;line-height:1.45;opacity:.82;}
+.c-a{background:#3ED598;}.c-b{background:#5B8DEF;}.c-c{background:var(--red);}.c-d{background:var(--magenta);}
+.t-a{color:#3ED598;}.t-b{color:#85AdF7;}.t-c{color:#FF8A82;}.t-d{color:#FF6BB8;}
+
+.closer{
+  margin-top:44px;background:var(--grad);border-radius:20px;
+  padding:32px 40px;color:#fff;display:flex;gap:26px;align-items:center;
+}
+.closer .ic{font-family:'Archivo';font-weight:900;font-size:46px;line-height:1;opacity:.9;flex:none;}
+.closer .tx h4{font-family:'Archivo';font-weight:800;font-size:20px;margin-bottom:6px;}
+.closer .tx p{font-size:14.5px;line-height:1.5;font-weight:300;opacity:.96;}
+
+.foot{
+  text-align:center;padding:24px;font-size:12px;color:var(--ink-soft);
+  border-top:1px solid var(--line);font-family:'Archivo';letter-spacing:.5px;
+}
+.foot b{color:var(--magenta);}
+
+@media(max-width:760px){
+  .head h1{font-size:42px;}
+  .head h1 .sub{font-size:22px;}
+  .head .brand{position:static;text-align:left;margin-bottom:14px;}
+  .body{padding:36px 26px;}
+  .intro-grid,.three,.tech-grid,.two{grid-template-columns:1fr;}
+  .head{padding:40px 30px;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- HEADER -->
+  <header class="head">
+    <div class="brand">
+      <div class="m1">multimèdia</div>
+      <div class="m2">TARRAGONA</div>
+    </div>
+    <span class="badge"><span class="play"></span> Mòdul 2</span>
+    <h1>Creació de<span class="sub">Plantilles</span></h1>
+    <p class="lede">Aprèn a crear plantilles de Word des de zero, personalitzar-les segons les teves necessitats i reutilitzar plantilles ja existents per generar nous documents de manera ràpida i eficient.</p>
+  </header>
+
+  <div class="body">
+
+    <!-- 01 TRES TIPUS DE CREACIÓ -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">01</span><h2>Tres maneres de crear una plantilla</h2><span class="rule"></span>
+      </div>
+      <div class="three">
+        <div class="card">
+          <div class="k">2.1 Plantilles noves</div>
+          <h3>Des d'un document en blanc</h3>
+          <p>Obre un nou document, aplica tots els canvis de format que vulguis: marges, mida, orientació, estils, text, imatges i elements. Després desa'l com a plantilla .dotx.</p>
+        </div>
+        <div class="card">
+          <div class="k">2.2 Personalitzades</div>
+          <h3>Dissenyada a mida</h3>
+          <p>Defineix les necessitats i els elements que cal incloure. Estructura el model que s'utilitzarà com a base d'altres documents adaptant-lo a l'organització.</p>
+        </div>
+        <div class="card">
+          <div class="k">2.3 Des d'una existent</div>
+          <h3>Modificant una plantilla</h3>
+          <p>Selecciona una plantilla ja creada, activa l'opció "Plantilla" a l'apartat Crear nou, fes les modificacions i desa. Si canvies el nom, crees una nova plantilla.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PAS A PAS COMPARACIÓ -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">02</span><h2>Pas a pas: en blanc vs. des d'existent</h2><span class="rule"></span>
+      </div>
+      <div class="two">
+        <div class="col-card">
+          <div class="k">Document en blanc</div>
+          <h3>Plantilla nova</h3>
+          <ul class="step-list">
+            <li><span class="sn">1</span>Obre un nou document de Word.</li>
+            <li><span class="sn">2</span>Aplica formats: marges, fonts, estils, capçaleres.</li>
+            <li><span class="sn">3</span>Afegeix text, imatges o gràfics fixos si cal.</li>
+            <li><span class="sn">4</span>Arxiu → Anomena i desa → Tipus: Plantilla de Word (.dotx).</li>
+            <li><span class="sn">5</span>Desa a la carpeta de Plantilles de Microsoft.</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <div class="k">Document existent</div>
+          <h3>Modificar plantilla</h3>
+          <ul class="step-list">
+            <li><span class="sn">1</span>Arxiu → Nou → Les meves plantilles.</li>
+            <li><span class="sn">2</span>Selecciona la plantilla a modificar.</li>
+            <li><span class="sn">3</span>Activa l'opció "Plantilla" a l'apartat Crear nou.</li>
+            <li><span class="sn">4</span>Realitza les modificacions desitjades.</li>
+            <li><span class="sn">5</span>Desa: mateix nom (modifica) o nou nom (nova plantilla).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PLANTILLES PREDEFINIDES -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">03</span><h2>Plantilles predefinides de Word</h2><span class="rule"></span>
+      </div>
+      <div class="anatomy">
+        <h3>On trobar-les i com usar-les</h3>
+        <p class="sub">Word ja inclou models llestos per usar — Arxiu → Nou</p>
+        <div class="anat-row"><span class="bar c-a"></span><span class="label t-a">Cartes</span><span class="desc">Plantilles per redactar cartes formals i informals amb format professional i estructura predefinida.</span></div>
+        <div class="anat-row"><span class="bar c-b"></span><span class="label t-b">Currículums</span><span class="desc">Diverses opcions de CV amb dissenys estructurats i moderns, llests per omplir.</span></div>
+        <div class="anat-row"><span class="bar c-c"></span><span class="label t-c">Informes</span><span class="desc">Plantilles per a informes amb portada, índex i seccions predefinides per a ús professional.</span></div>
+        <div class="anat-row" style="margin-bottom:0;"><span class="bar c-d"></span><span class="label t-d">Altres documents</span><span class="desc">Actes, agendes, factures i molts altres tipus de documents administratius disponibles a Office.com.</span></div>
+      </div>
+    </section>
+
+    <!-- 04 CONSELLS CLAU -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">04</span><h2>Consells clau per a una bona plantilla</h2><span class="rule"></span>
+      </div>
+      <div class="tech-grid">
+        <div class="tech"><span class="n">01</span><div class="t"><b>Guarda-la a la carpeta correcta</b><span>Desa sempre a C:/AppData/Roaming/Microsoft/Plantillas per accedir-hi des de "Les meves plantilles".</span></div></div>
+        <div class="tech"><span class="n">02</span><div class="t"><b>Tria bé l'extensió</b><span>Usa .dotx per a plantilles normals i .dotm si necessites incloure macros o automatitzacions.</span></div></div>
+        <div class="tech"><span class="n">03</span><div class="t"><b>Defineix els estils</b><span>Configura els estils de paràgraf, capçaleres i cos del text perquè s'apliquin automàticament a cada document nou.</span></div></div>
+        <div class="tech"><span class="n">04</span><div class="t"><b>Estableix els marges</b><span>Fixa els marges, la mida del paper i l'orientació des del principi per evitar ajustos posteriors.</span></div></div>
+        <div class="tech"><span class="n">05</span><div class="t"><b>Afegeix elements fixes</b><span>Inclou logotip, capçalera, peu de pàgina o qualsevol element que ha d'aparèixer sempre al document.</span></div></div>
+        <div class="tech"><span class="n">06</span><div class="t"><b>Canvia el nom per crear una nova</b><span>Si vols mantenir l'original i crear una variant, simplement desa amb un nom diferent per generar una nova plantilla.</span></div></div>
+      </div>
+    </section>
+
+    <!-- 05 RESUM -->
+    <section class="block">
+      <div class="section-tag">
+        <span class="num">05</span><h2>Recorda</h2><span class="rule"></span>
+      </div>
+      <div class="intro-grid">
+        <div class="pill"><span class="dot"></span><p>Quan obres un document nou a Word, <b>sempre estàs obrint una còpia d'una plantilla</b>, per defecte la Normal.dotm.</p></div>
+        <div class="pill"><span class="dot"></span><p>Les plantilles predefinides de Word estan disponibles a <b>Arxiu → Nou → Plantilles d'exemple</b> o a Office.com.</p></div>
+        <div class="pill"><span class="dot"></span><p>Si uses el <b>mateix nom en desar</b>, modifiques la plantilla existent. Si canvies el nom, en crees una de nova.</p></div>
+        <div class="pill"><span class="dot"></span><p>El botó <b>"Establir com a predeterminat"</b> en alguns quadres de diàleg guarda els canvis directament a la Normal.dotm.</p></div>
+      </div>
+    </section>
+
+    <!-- CLOSER -->
+    <div class="closer">
+      <div class="ic">✏️</div>
+      <div class="tx">
+        <h4>Crea una vegada, usa-la sempre</h4>
+        <p>Una plantilla ben dissenyada és la base de la productivitat documental. Inverteix temps a crear-la correctament i cada nou document serà més ràpid, més coherent i amb la imatge corporativa sempre present.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    Creació i Gestió de Plantilles i Formularis amb Tractament de Textos &nbsp;·&nbsp; <b>multimèdia TARRAGONA</b>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulació Microsoft Copilot</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Segoe UI',-apple-system,sans-serif;font-size:14px;background:#1b1b1b;color:#f0f0f0;overflow:hidden}
+.app{display:flex;flex-direction:column;height:100vh;position:relative}
+
+/* ══ COPILOT LAYOUT ══ */
+.copilot{flex:1;display:flex;background:#1b1b1b;overflow:hidden;position:relative}
+
+/* ══ SIDEBAR ══ */
+.sb{width:240px;min-width:240px;background:#1b1b1b;display:flex;flex-direction:column;padding:8px 8px 8px 12px;overflow:hidden;position:relative;z-index:2}
+.sb-top{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 12px;flex-shrink:0}
+.sb-logo{width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:default}
+.sb-apps{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,.85);position:relative}
+.sb-apps:hover{background:rgba(255,255,255,.08)}
+.sb-list{display:flex;flex-direction:column;gap:1px}
+.sb-item{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:8px;cursor:default;color:#f0f0f0;font-size:14px;white-space:nowrap}
+.sb-item:hover{background:rgba(255,255,255,.06)}
+.sb-item.active{background:rgba(255,255,255,.07);font-weight:600}
+.sb-item .ic{width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-head{font-size:12px;color:rgba(255,255,255,.5);padding:14px 14px 6px;letter-spacing:.2px;font-weight:400}
+.sb-chats{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1px;margin-top:2px;padding-bottom:8px}
+.sb-chats::-webkit-scrollbar{width:5px}
+.sb-chats::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+.sb-chat{padding:7px 12px;border-radius:6px;font-size:13.5px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.sb-chat:hover{background:rgba(255,255,255,.06)}
+
+/* ══ MAIN AREA ══ */
+.main{flex:1;display:flex;flex-direction:column;background:#1b1b1b;position:relative;overflow:hidden}
+.main-top{height:52px;display:flex;align-items:center;justify-content:flex-end;padding:0 18px;gap:8px;flex-shrink:0}
+.auto-btn{background:rgba(255,255,255,.08);color:#f0f0f0;border:none;border-radius:6px;padding:7px 12px;font-size:13px;display:flex;align-items:center;gap:5px;cursor:default;font-family:inherit}
+.auto-btn:hover{background:rgba(255,255,255,.12)}
+.split-btn{display:flex;background:linear-gradient(135deg,#6f5dc8 0%,#8e6bd6 100%);border-radius:6px;overflow:hidden}
+.split-btn-main,.split-btn-arrow{background:transparent;border:none;color:#fff;cursor:default;display:flex;align-items:center;justify-content:center;padding:7px 11px}
+.split-btn-main:hover,.split-btn-arrow:hover{background:rgba(255,255,255,.15)}
+.split-btn-arrow{padding:7px 8px;border-left:1px solid rgba(255,255,255,.2)}
+.icon-btn{width:34px;height:34px;border:none;background:transparent;color:rgba(255,255,255,.75);border-radius:6px;cursor:default;display:flex;align-items:center;justify-content:center}
+.icon-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+
+.main-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px;min-height:0}
+.greet{font-size:32px;font-weight:400;color:#f5f5f5;margin-bottom:24px;text-align:center}
+.input-wrap{width:100%;max-width:680px;position:relative}
+.input-box{background:#2a2a2a;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:18px 22px 14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.input-box:hover{border-color:rgba(255,255,255,.18)}
+.input-ph{font-size:15px;color:rgba(255,255,255,.55);min-height:22px}
+.input-row{display:flex;align-items:center;justify-content:space-between}
+.plus-btn{width:34px;height:34px;border-radius:50%;border:none;background:transparent;color:rgba(255,255,255,.75);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:background .2s}
+.plus-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.mic-btn{width:34px;height:34px;border-radius:50%;border:none;background:transparent;color:rgba(255,255,255,.75);cursor:default;display:flex;align-items:center;justify-content:center}
+.mic-btn:hover{background:rgba(255,255,255,.08)}
+.pills{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.pill{background:#2a2a2a;color:#f0f0f0;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:7px 16px;font-size:13.5px;cursor:default;font-family:inherit;font-weight:600}
+.pill:hover{background:#333;border-color:rgba(255,255,255,.18)}
+
+/* ══ HIGHLIGHT TARGET ══ */
+@keyframes hl-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,159,67,.55),0 0 0 3px #ff9f43}50%{box-shadow:0 0 0 8px rgba(255,159,67,0),0 0 0 3px #ff9f43}}
+.hl-target{box-shadow:0 0 0 3px #ff9f43;animation:hl-pulse 1.2s ease-in-out infinite;cursor:pointer!important}
+.hl-ok{box-shadow:0 0 0 3px #4ade80!important;animation:none!important}
+
+/* ══ PLUS MENU ══ */
+.plus-menu{position:absolute;left:8px;bottom:62px;background:#2a2a2a;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:6px;min-width:264px;box-shadow:0 16px 40px rgba(0,0,0,.45);display:none;z-index:30}
+.plus-menu.on{display:block;animation:fadein .18s ease-out}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.pm-item{display:flex;align-items:center;gap:14px;padding:9px 12px;border-radius:8px;cursor:default;color:#f0f0f0;font-size:14px}
+.pm-item:hover{background:rgba(255,255,255,.07)}
+.pm-item .pm-ic{width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pm-sep{height:1px;background:rgba(255,255,255,.1);margin:5px 8px}
+
+/* ══ APPS LAUNCHER ══ */
+.app-launcher{position:absolute;top:48px;left:54px;background:#2a2a2a;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px;min-width:540px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:none;z-index:30}
+.app-launcher.on{display:block;animation:fadein .18s ease-out}
+.al-tip{position:absolute;top:-36px;left:-12px;background:#3a3a3a;color:#fff;padding:6px 12px;border-radius:6px;font-size:13px;white-space:nowrap;border:1px solid rgba(255,255,255,.1)}
+.al-crea{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 14px;cursor:default}
+.al-crea:hover{opacity:.85}
+.al-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.al-app{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;border-radius:8px;cursor:default;color:#f0f0f0;font-size:13px;text-align:center}
+.al-app:hover{background:rgba(255,255,255,.06)}
+.al-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+
+/* ══ CALLOUT (floating instruction card) ══ */
+.callout{position:absolute;background:#0c2340;border:2px solid #2980b9;border-radius:16px;padding:24px 28px;width:400px;z-index:100;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 6px rgba(41,128,185,.12);color:#fff;transition:top .45s ease,left .45s ease,right .45s ease,bottom .45s ease}
+.callout.hidden{display:none}
+.cal-arrow{position:absolute;width:22px;height:22px;background:#0c2340;border-left:2px solid #2980b9;border-bottom:2px solid #2980b9;transform:rotate(45deg)}
+.cal-badge{display:inline-block;background:#2980b9;color:#fff;font-size:11px;font-weight:800;padding:5px 12px;border-radius:14px;letter-spacing:.7px;margin-bottom:14px;text-transform:uppercase}
+.cal-title{font-size:23px;font-weight:700;line-height:1.25;margin-bottom:11px;color:#fff}
+.cal-desc{font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.86);margin-bottom:16px}
+.cal-desc strong{color:#fce100}
+.cal-btn{background:#2980b9;color:#fff;border:none;border-radius:7px;padding:10px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:none}
+.cal-btn:hover{background:#1a6394}
+.cal-btn.on{display:inline-block}
+
+/* Callout positions */
+.callout.pos-1{top:50%;right:60px;transform:translateY(-50%)}
+.callout.pos-1 .cal-arrow{left:-12px;top:calc(50% - 11px)}
+
+.callout.pos-2-before{top:24px;left:288px}
+.callout.pos-2-before .cal-arrow{left:-12px;top:24px}
+
+.callout.pos-2-after{top:60px;left:620px}
+.callout.pos-2-after .cal-arrow{left:-12px;top:30px}
+
+/* progress dots inside callout */
+.cal-progress{display:flex;gap:6px;margin-top:14px;align-items:center}
+.cp-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.cp-dot.done{background:#4ade80}
+.cp-dot.active{background:#fce100;box-shadow:0 0 6px #fce100}
+.cp-txt{font-size:11px;color:rgba(255,255,255,.4);margin-left:auto}
+
+/* ══ WELCOME ══ */
+.wov{position:absolute;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:400}
+.wcard{background:#fff;border-radius:10px;padding:28px 32px;max-width:540px;width:94%;color:#222;box-shadow:0 16px 48px rgba(0,0,0,.4)}
+.wcard-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.wcard-icon{width:38px;height:38px}
+.wcard-mod{font-size:11px;color:#888;font-weight:700;letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase}
+.wcard-title{font-size:22px;font-weight:700;color:#000;margin-bottom:8px}
+.wcard-sub{color:#444;font-size:13.5px;line-height:1.7;margin-bottom:12px}
+.wcard-scen{background:#f0f5ff;border-left:4px solid #2980b9;padding:10px 14px;margin-bottom:14px;font-size:12.5px;line-height:1.65;border-radius:0 4px 4px 0}
+.wcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.wcard-step{background:#f0f5ff;border:1px solid #b6d0ee;border-radius:5px;padding:10px 12px;font-size:12px;line-height:1.5;color:#1a3a5e}
+.wcard-step strong{display:block;color:#1a6394;margin-bottom:3px;font-size:12.5px}
+.wcard-btn{background:linear-gradient(135deg,#6f5dc8 0%,#8e6bd6 100%);color:#fff;border:none;padding:12px 28px;border-radius:6px;font-size:14px;cursor:pointer;font-weight:700;font-family:inherit;width:100%}
+.wcard-btn:hover{filter:brightness(1.1)}
+
+/* ══ SUCCESS ══ */
+.suc-ov{position:absolute;inset:0;background:rgba(27,27,27,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;z-index:500}
+.suc-ico{width:62px;height:62px;background:#4ade80;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.suc-title{font-size:24px;font-weight:700;color:#4ade80}
+.suc-info{background:#2a2a2a;border:2px solid #4ade80;border-radius:10px;padding:16px 22px;max-width:540px;width:100%}
+.suc-row{display:flex;gap:11px;font-size:13.5px;line-height:1.6;margin-bottom:8px;color:#f0f0f0}
+.suc-row:last-child{margin-bottom:0}
+.suc-row strong{color:#fce100}
+.cbx{background:#2a2a2a;border:1px solid #444;border-radius:8px;padding:12px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:540px;width:100%}
+.cbx-t{width:100%;font-weight:700;font-size:12.5px;text-align:center;margin-bottom:5px;color:#f0f0f0}
+.cbadge{background:#3a3a3a;border:1px solid #555;color:#f0f0f0;border-radius:20px;padding:4px 12px;font-size:12px}
+.reload-btn{background:linear-gradient(135deg,#6f5dc8,#8e6bd6);color:#fff;border:none;padding:11px 24px;border-radius:6px;font-size:13.5px;cursor:pointer;font-weight:700;font-family:inherit}
+.reload-btn:hover{filter:brightness(1.1)}
+
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- COPILOT INTERFACE -->
+<div class="copilot" id="copilot">
+
+  <!-- SIDEBAR -->
+  <div class="sb">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <defs>
+            <linearGradient id="cpg1" x1="0" y1="0" x2="28" y2="28">
+              <stop offset="0%" stop-color="#7B4DFF"/>
+              <stop offset="50%" stop-color="#E84CB6"/>
+              <stop offset="100%" stop-color="#FFB347"/>
+            </linearGradient>
+          </defs>
+          <path d="M14 2 L24 8 L24 20 L14 26 L4 20 L4 8 Z" fill="url(#cpg1)" opacity=".92"/>
+          <circle cx="14" cy="14" r="5" fill="#fff" opacity=".25"/>
+        </svg>
+      </div>
+      <div class="sb-apps" id="apps-btn">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+          <circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="15" cy="3" r="1.6"/>
+          <circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6"/>
+          <circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15" cy="15" r="1.6"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="sb-list">
+      <div class="sb-item active">
+        <span class="ic">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <defs><linearGradient id="ngc" x1="0" y1="0" x2="20" y2="20"><stop offset="0%" stop-color="#ed4d80"/><stop offset="100%" stop-color="#e83b3b"/></linearGradient></defs>
+            <path d="M10 2 C5.6 2 2 5.6 2 10 C2 14.4 5.6 18 10 18 C14.4 18 18 14.4 18 10 C18 5.6 14.4 2 10 2 Z" fill="url(#ngc)"/>
+          </svg>
+        </span>
+        <span>Nou xat</span>
+      </div>
+      <div class="sb-item">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span>Cerca</span>
+      </div>
+      <div class="sb-item">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></span>
+        <span>Biblioteca</span>
+      </div>
+      <div class="sb-item">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11V6a3 3 0 016 0v5"/><path d="M5 11h14v9a2 2 0 01-2 2H7a2 2 0 01-2-2v-9z"/></svg></span>
+        <span>Ensenya</span>
+      </div>
+    </div>
+
+    <div class="sb-head">Agents</div>
+    <div class="sb-list">
+      <div class="sb-item">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <defs><linearGradient id="sl1" x1="0" y1="0" x2="20" y2="20"><stop offset="0%" stop-color="#9b5cff"/><stop offset="100%" stop-color="#e84cb6"/></linearGradient></defs>
+            <path d="M3 14 L10 4 L17 14 L13.5 17 L10 14 L6.5 17 Z" fill="url(#sl1)"/>
+          </svg>
+        </span>
+        <span>Estudia i aprèn</span>
+      </div>
+      <div class="sb-item">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7" fill="none" stroke="#5b9eff" stroke-width="1.8"/>
+            <path d="M10 6 L10 14 M6 10 L14 10" stroke="#5b9eff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Nou agent</span>
+      </div>
+      <div class="sb-item">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>
+        </span>
+        <span>Més agents</span>
+      </div>
+    </div>
+
+    <div class="sb-head">Xats</div>
+    <div class="sb-chats">
+      <div class="sb-chat">Resum del document presentat</div>
+      <div class="sb-chat">Idees per a una pàgina web</div>
+      <div class="sb-chat">Plantilla d'informe trimestral</div>
+      <div class="sb-chat">Notes de la reunió d'equip</div>
+      <div class="sb-chat">Esborrany del correu al client</div>
+      <div class="sb-chat">Anàlisi de dades de vendes</div>
+      <div class="sb-chat">Esquema del projecte nou</div>
+      <div class="sb-chat">Consells per a la presentació</div>
+    </div>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+    <div class="main-top">
+      <button class="auto-btn">Automàtic <span style="font-size:10px">▾</span></button>
+      <div class="split-btn">
+        <button class="split-btn-main"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>
+        <button class="split-btn-arrow"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M3 4l3 3 3-3"/></svg></button>
+      </div>
+      <button class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></button>
+      <button class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+    </div>
+
+    <div class="main-center">
+      <div class="greet">En què puc ajudar-te?</div>
+      <div class="input-wrap">
+        <div class="input-box">
+          <div class="input-ph">Envia un missatge al Copilot</div>
+          <div class="input-row">
+            <button class="plus-btn" id="plus-btn">+</button>
+            <button class="mic-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><path d="M12 19v4"/></svg></button>
+          </div>
+
+          <!-- + MENU -->
+          <div class="plus-menu" id="plus-menu">
+            <div class="pm-item">
+              <span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round"><path d="M21.4 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg></span>
+              Afegeix contingut de treball
+            </div>
+            <div class="pm-item">
+              <span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+              Carrega imatges i fitxers
+            </div>
+            <div class="pm-item">
+              <span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#3b8eff"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14a6 6 0 006 6h13a5 5 0 005-5c0-2.64-2.05-4.78-4.65-4.96z"/></svg></span>
+              Adjunta fitxers al núvol
+            </div>
+            <div class="pm-sep"></div>
+            <div class="pm-item">
+              <span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></span>
+              Estudia i aprèn
+            </div>
+            <div class="pm-item">
+              <span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>
+              Designer
+            </div>
+            <div class="pm-item">
+              <span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+              Pàgines
+            </div>
+            <div class="pm-item">
+              <span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 006 0v-1a10 10 0 10-3.92 7.94"/></svg></span>
+              Tots els agents
+            </div>
+          </div>
+
+        </div>
+        <div class="pills">
+          <button class="pill">Reescriu</button>
+          <button class="pill">Pregunta</button>
+          <button class="pill">Crea</button>
+          <button class="pill">Programa</button>
+          <button class="pill" style="padding:7px 12px">⋯</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPS LAUNCHER -->
+  <div class="app-launcher" id="app-launcher">
+    <div class="al-tip">Llançador d'aplicacions</div>
+    <div class="al-crea">
+      <div class="al-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <defs><linearGradient id="crg" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#9b5cff"/><stop offset="60%" stop-color="#e84cb6"/><stop offset="100%" stop-color="#ff9f43"/></linearGradient></defs>
+          <path d="M16 3 L27 9 L27 23 L16 29 L5 23 L5 9 Z" fill="url(#crg)"/>
+        </svg>
+      </div>
+      <span style="font-size:13px">Crea</span>
+    </div>
+    <div class="al-grid">
+      <div class="al-app">
+        <div class="al-icon"><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#0078D4" d="M28 10v12l-12 5L4 22V10l12-5z"/><circle cx="16" cy="16" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="3" fill="#0078D4"/></svg></div>
+        <span>Outlook</span>
+      </div>
+      <div class="al-app">
+        <div class="al-icon"><svg width="30" height="30" viewBox="0 0 32 32"><rect x="4" y="6" width="20" height="20" rx="2" fill="#7B83EB"/><text x="14" y="20" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Segoe UI">T</text><circle cx="26" cy="11" r="5" fill="#5059C9"/><text x="26" y="14" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">T</text></svg></div>
+        <span>Teams</span>
+      </div>
+      <div class="al-app">
+        <div class="al-icon"><svg width="30" height="30" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="2" fill="#2B7CD3"/><text x="16" y="21" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Segoe UI">W</text></svg></div>
+        <span>Word</span>
+      </div>
+      <div class="al-app">
+        <div class="al-icon"><svg width="30" height="30" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="2" fill="#107C41"/><text x="16" y="21" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Segoe UI">X</text></svg></div>
+        <span>Excel</span>
+      </div>
+      <div class="al-app">
+        <div class="al-icon"><svg width="30" height="30" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#D24726"/><text x="16" y="21" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Segoe UI">P</text></svg></div>
+        <span>PowerPoint</span>
+      </div>
+      <div class="al-app">
+        <div class="al-icon"><svg width="30" height="30" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="2" fill="#7719AA"/><text x="16" y="21" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Segoe UI">N</text></svg></div>
+        <span>OneNote</span>
+      </div>
+      <div class="al-app">
+        <div class="al-icon"><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#0364B8" d="M22 22H6a4 4 0 01-1-7.87A6 6 0 0117 12a5 5 0 015 5v0a5 5 0 01-5 5z"/></svg></div>
+        <span>OneDrive</span>
+      </div>
+      <div class="al-app">
+        <div class="al-icon"><svg width="30" height="30" viewBox="0 0 32 32"><circle cx="12" cy="12" r="7" fill="#03787C"/><circle cx="20" cy="16" r="7" fill="#0F5C5F"/><circle cx="16" cy="22" r="6" fill="#1A9BA1"/><text x="13" y="15" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">S</text></svg></div>
+        <span>SharePoint</span>
+      </div>
+      <div class="al-app" style="grid-column:5">
+        <div class="al-icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#bbb" stroke-width="1.8"><rect x="3" y="3" width="10" height="10" rx="2"/><rect x="17" y="3" width="10" height="10" rx="2"/><rect x="3" y="17" width="10" height="10" rx="2"/><rect x="17" y="17" width="10" height="10" rx="2"/></svg></div>
+        <span>Més aplicacions</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FLOATING CALLOUT -->
+<div class="callout pos-1 hidden" id="callout">
+  <div class="cal-arrow"></div>
+  <div class="cal-badge" id="cal-badge">Pas 1 de 2</div>
+  <div class="cal-title" id="cal-title">Fes clic al botó +</div>
+  <div class="cal-desc" id="cal-desc">El botó <strong>+</strong> (al cantó inferior esquerre del quadre de missatge) obre un menú per <strong>carregar fitxers, imatges o contingut del teu treball</strong>. Així Copilot pot analitzar el que li enviïs.</div>
+  <button class="cal-btn" id="cal-btn">Següent →</button>
+  <div class="cal-progress">
+    <div class="cp-dot active" id="cp-d1"></div>
+    <div class="cp-dot" id="cp-d2"></div>
+    <span class="cp-txt" id="cp-txt">Pas 1 de 2</span>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div class="wov" id="wov">
+  <div class="wcard">
+    <div class="wcard-logo">
+      <svg class="wcard-icon" viewBox="0 0 32 32" fill="none">
+        <defs><linearGradient id="wlg" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#7B4DFF"/><stop offset="50%" stop-color="#E84CB6"/><stop offset="100%" stop-color="#FFB347"/></linearGradient></defs>
+        <path d="M16 2 L28 9 L28 23 L16 30 L4 23 L4 9 Z" fill="url(#wlg)"/>
+      </svg>
+      <div>
+        <div style="font-size:15px;font-weight:700;color:#000">Microsoft Copilot</div>
+        <div style="font-size:10px;color:#888;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">Simulador interactiu</div>
+      </div>
+    </div>
+    <div class="wcard-mod">MÒDUL – INTERFÍCIE DE COPILOT</div>
+    <div class="wcard-title">Coneix la interfície del Copilot</div>
+    <div class="wcard-sub">Aprèn dues funcions clau de Microsoft Copilot: com pujar un fitxer perquè l'analitzi, i com accedir a totes les aplicacions de Microsoft 365 (Word, Excel, Teams…) sense sortir de Copilot.</div>
+    <div class="wcard-scen"><strong>📋 Objectiu:</strong> Familiaritzar-te amb la interfície del Copilot per saber on són les funcions principals.</div>
+    <div class="wcard-grid">
+      <div class="wcard-step"><strong>① Botó +</strong>Per carregar fitxers, imatges o contingut de treball.</div>
+      <div class="wcard-step"><strong>② Graella d'apps</strong>Per obrir Word, Excel, Outlook i altres apps de Microsoft 365.</div>
+    </div>
+    <button class="wcard-btn" id="btn-start">▶  Comença la simulació</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="suc-ov hidden" id="suc-ov">
+  <div class="suc-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="suc-title">Has completat el simulador!</div>
+  <div class="suc-info">
+    <div class="suc-row"><span>➕</span><span>El botó <strong>+</strong> del quadre de missatge obre el menú per <strong>carregar fitxers, imatges o contingut del teu treball</strong>.</span></div>
+    <div class="suc-row"><span>⊞</span><span>La <strong>graella d'aplicacions</strong> (al cantó superior esquerre) obre el llançador per accedir a <strong>Word, Excel, Outlook, Teams</strong> i totes les apps de Microsoft 365.</span></div>
+    <div class="suc-row"><span>💡</span><span>Ara ja saps moure't per la interfície del Copilot i pots integrar el teu treball amb les apps de Microsoft.</span></div>
+  </div>
+  <div class="cbx">
+    <div class="cbx-t">✅ Competències ACTIC treballades</div>
+    <span class="cbadge">C1 – Cultura, participació i civisme digital</span>
+    <span class="cbadge">Microsoft Copilot</span>
+    <span class="cbadge">Microsoft 365</span>
+    <span class="cbadge">Intel·ligència artificial</span>
+    <span class="cbadge">Interfície d'usuari</span>
+  </div>
+  <button class="reload-btn" onclick="location.reload()">🔄 Torna a començar</button>
+</div>
+
+</div>
+<script>
+const g = id => document.getElementById(id);
+
+const STEPS = [
+  {
+    n:1, target:'plus-btn', menu:'plus-menu', pos:'pos-1', posAfter:'pos-1',
+    title:'Fes clic al botó +',
+    desc:'El botó <strong>+</strong> (al cantó inferior esquerre del quadre de missatge) obre un menú per <strong>carregar fitxers, imatges o contingut del teu treball</strong>. Així Copilot pot analitzar el que li enviïs.',
+    titleAfter:'Bé fet! Aquest és el menú',
+    descAfter:'Aquí pots <strong>carregar fitxers o imatges</strong> del teu ordinador, <strong>adjuntar fitxers del núvol</strong> (OneDrive) o afegir <strong>contingut de treball</strong>. Clica «Següent» per continuar.'
+  },
+  {
+    n:2, target:'apps-btn', menu:'app-launcher', pos:'pos-2-before', posAfter:'pos-2-after',
+    title:'Fes clic a la graella d\'aplicacions',
+    desc:'La <strong>graella d\'aplicacions</strong> (al cantó superior esquerre, al costat del logo del Copilot) obre el llançador per accedir a totes les <strong>apps de Microsoft 365</strong> sense sortir del Copilot.',
+    titleAfter:'Excel·lent! Aquest és el llançador',
+    descAfter:'Des d\'aquí pots obrir <strong>Word, Excel, PowerPoint, Outlook, Teams, OneNote, OneDrive i SharePoint</strong>. Clica «Finalitza» per veure el resum.'
+  },
+];
+
+let step = 0, waitClick = false;
+
+function setCalloutPosition(cls) {
+  const c = g('callout');
+  c.classList.remove('pos-1','pos-2-before','pos-2-after');
+  c.classList.add(cls);
+}
+
+function updateCalloutBefore() {
+  const s = STEPS[step-1]; if (!s) return;
+  g('cal-badge').textContent = `Pas ${s.n} de ${STEPS.length}`;
+  g('cal-title').textContent = s.title;
+  g('cal-desc').innerHTML = s.desc;
+  g('cal-btn').classList.remove('on');
+  g('cp-txt').textContent = `Pas ${s.n} de ${STEPS.length}`;
+  // update progress dots
+  [1,2].forEach(i => {
+    const d = g('cp-d'+i);
+    d.classList.remove('done','active');
+    if (i < s.n) d.classList.add('done');
+    else if (i === s.n) d.classList.add('active');
+  });
+  setCalloutPosition(s.pos);
+}
+
+function updateCalloutAfter() {
+  const s = STEPS[step-1]; if (!s) return;
+  g('cal-title').textContent = s.titleAfter;
+  g('cal-desc').innerHTML = s.descAfter;
+  g('cal-btn').textContent = step === STEPS.length ? 'Finalitza ✓' : 'Següent →';
+  g('cal-btn').classList.add('on');
+  setCalloutPosition(s.posAfter);
+}
+
+function highlight(id) {
+  document.querySelectorAll('.hl-target').forEach(e => e.classList.remove('hl-target'));
+  const el = g(id); if (el) el.classList.add('hl-target');
+}
+function unhighlight(id) {
+  const el = g(id); if (el) { el.classList.remove('hl-target'); el.classList.add('hl-ok'); setTimeout(()=>el.classList.remove('hl-ok'), 2000); }
+}
+
+function onTargetClick(e) {
+  if (!waitClick) return;
+  const s = STEPS[step-1];
+  if (e.currentTarget.id !== s.target) return;
+  waitClick = false;
+  unhighlight(s.target);
+  g(s.menu).classList.add('on');
+  updateCalloutAfter();
+}
+
+g('plus-btn').addEventListener('click', onTargetClick);
+g('apps-btn').addEventListener('click', onTargetClick);
+
+g('cal-btn').addEventListener('click', () => {
+  const s = STEPS[step-1];
+  g(s.menu).classList.remove('on');
+  step++;
+  if (step > STEPS.length) { showSuccess(); return; }
+  updateCalloutBefore();
+  highlight(STEPS[step-1].target);
+  waitClick = true;
+});
+
+function showSuccess() {
+  g('callout').classList.add('hidden');
+  g('suc-ov').classList.remove('hidden');
+}
+
+g('btn-start').addEventListener('click', () => {
+  g('wov').classList.add('hidden');
+  step = 1;
+  g('callout').classList.remove('hidden');
+  updateCalloutBefore();
+  highlight(STEPS[0].target);
+  waitClick = true;
+});
+</script>
+</body>
+</html>
